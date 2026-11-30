@@ -33,3 +33,30 @@
 - Avvo 32043-fl-joseph-anthony-1296143 (Bar-matched: 1992, Wake Forest; old Palmetto address)
 - Florida Bar profile https://www.floridabar.org/directories/find-mbr/profile/?num=935440
 - Yelp: none found
+
+## Concept: "At the attorney's desk" (score 5/5/5/4/5; alternatives: courthouse-steps map 3/3/3/4/3, rights-card 2/2/3/4/2)
+One line: *Your first consultation at Joe Anthony's desk — the banker's lamp clicks on, his nameplate is on the desk, and the yellow legal pad comes out.*
+His real logo IS a desk nameplate (cream Trajan caps on a black plaque), so the desk is his own world.
+| Element | Themed |
+|---|---|
+| Intro | Banker's-lamp pull chain clicks, green shade glows, nameplate fades in (once/session, ≤2.2s, skippable) |
+| Hero | Dark green desk blotter in lamplight; H1 "Sit down. Start from the beginning." with an ink underline; legal pad with handwritten agenda; framed portrait clipped to the pad |
+| Trust chip | Brass nameplate: Florida Bar since 1992 · good standing; live status as "Lamp's on / Lamp's off" |
+| Ambience | Dust motes drifting in the lamp's light cone (canvas, paused off-screen) |
+| Marquee | Ruled-paper strip, practice areas in ink |
+| Signature tool | "Consult notes": legal pad selector — pick a situation tab, the top sheet flips and his own practice-area text is written in ink → Call / start an intake note |
+| Why | "Margin notes": Bar facts written in red-margin handwriting |
+| Counters | "Underlined twice": ink numbers drawn in with hand-drawn circles (1992, 13, 6, 2005) |
+| Reviews | Index card under a paper clip, "Google review" tag |
+| Process | "Your first visit, on one page": pad lines checked off in ink as you scroll |
+| CTA band | "The lamp's on until 5." live; outlined word COUNSEL |
+| Scroll meter | Fountain-pen ink line with nib |
+| Gallery/frames | Brass desk frames (photos credited; courthouse labelled not the office) |
+| Inner heroes | Pad page "RE: …" with framed photo / nameplate |
+| Intake | Contact-page intake note (writes a note on the pad; sends nothing) |
+| Hours | Weekly hours chart with a live "now" line |
+| 404 | "This page was torn off the pad." |
+| Easter egg | Pull the lamp chain in the footer (toggles lamplight) |
+| Buttons | Brass plate buttons with engraved bevel; cards are paper with ruled lines |
+| Type | Fraunces (display), Caveat (ink), Public Sans (body), Cinzel only in the logo |
+| Palette | Banker green #123D30/#0B1F19, lamp glass #1F6B4F, legal yellow #F7E58C/#FDF3C0, margin red #C8463D, ink blue #1E3A8A, brass #C9A24A, cream #F6F0E1 |
