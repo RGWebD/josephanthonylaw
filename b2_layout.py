@@ -52,7 +52,7 @@ def phero(re_,title,lead,photo,crumb,ctas=True,sr=None):
 {right}</div></section>'''
 def cta_band(title,sub,word='COUNSEL'):
     return f'''<section class="cta-band"><div class="cb-glow" aria-hidden="true"></div><div class="cta-word" aria-hidden="true">{word}</div><div class="wrap cta-in">{kick("Pick up the phone")}<h2 class="rise">{title}</h2><p class="lede">{sub}</p>
-<div class="ctas">{btn_call('xl')}{btn_note('ghost xl')}</div><p class="cta-note">{status('lamp')} <span>{HOURS_TXT} · {STREET}, {CITY}</span></p></div></section>'''
+<div class="ctas">{btn_call('xl')}{btn_note('ghost xl')}</div><p class="cta-note">{status('st-cta')} <span>{HOURS_TXT} · {STREET}, {CITY}</span></p></div></section>'''
 def inknum(val,label,src,href=None):
     return f'''<div class="inknum rv"><p class="in-v"><span class="in-ink" aria-hidden="true">{E(val)}</span><span class="sr">{E(val)}</span>{INK_CIRC}</p><p class="in-l">{label}</p>{chip(src,href)}</div>'''
 def card_review(n,when,s,text):

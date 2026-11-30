@@ -95,3 +95,9 @@
 .cta-band .lede{margin:0 auto}
 .cta-band .ctas{justify-content:center}
 .cta-note{margin-top:22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;font-size:14.5px;color:#d9d2bd}
+.tz-pad{display:grid!important;align-content:center;gap:2px;padding:0 20px 0 64px;background:var(--y) repeating-linear-gradient(180deg,transparent 0 31px,rgba(70,120,170,.33) 31px 32px);background-position:0 10px;position:relative;border-bottom:6px solid #7a1f2b}
+.tz-pad::before{content:"";position:absolute;left:46px;top:0;bottom:0;border-left:1.5px solid rgba(200,70,61,.6)}
+.tz-pad .hand{font-size:28px;line-height:32px}
+.tz-plate{display:grid!important;place-items:center;background:radial-gradient(#1a4a3a,#0b1f19);padding:0 30px}
+.tz-plate img{height:auto!important;object-fit:contain!important;max-width:280px}
+.tz:hover .tz-plate img{transform:scale(1.04)}

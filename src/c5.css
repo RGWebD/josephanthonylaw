@@ -73,10 +73,13 @@ body.lamp-on .foot{background:#0d241c}
  .btn.lg,.btn.xl{--h:54px;font-size:16px;padding:0 20px}
  .hero-desk{height:auto;display:grid;grid-template-columns:1fr;gap:0;padding-bottom:20px}
  .hero-pad{position:relative;right:auto;top:auto;width:100%;transform:rotate(1.5deg)}
- .hero-frame{position:absolute;left:auto;right:-6px;bottom:auto;top:-38px;width:118px;padding:7px;transform:rotate(6deg)}
- .hero-frame .clip{display:none}
- .pen{position:relative;right:auto;bottom:auto;width:240px;margin:6px 0 0 auto;transform:rotate(-8deg)}
- .lamp{transform:scale(.55);right:-90px;top:-10px}
+ .hero-desk{grid-template-columns:130px 1fr;align-items:center;gap:0 10px}
+ .hero-pad{grid-column:1/-1}
+ .hero-frame{position:relative;left:auto;right:auto;bottom:auto;top:auto;width:130px;padding:7px;transform:rotate(-5deg);margin-top:-18px;margin-left:6px}
+ .hero-frame .clip{left:16px;top:-12px;height:44px;width:18px}
+ .pen{position:relative;left:auto;right:auto;bottom:auto;width:100%;max-width:230px;margin:0 0 0 auto;transform:rotate(-12deg)}
+ .lamp{display:none}
+ .lampcone{background:radial-gradient(70% 40% at 70% 0,rgba(255,214,130,.28),transparent 70%)}
  .scroll-cue{display:none}
  .pad-body{padding:22px 18px 24px 58px}.pad-body::before{left:40px}
  .hero-pad .pad-body{padding:18px 18px 20px 58px}

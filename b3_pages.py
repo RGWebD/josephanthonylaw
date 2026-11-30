@@ -5,7 +5,7 @@ def home():
     t=f'''<section class="hero"><div class="blotter" aria-hidden="true"></div><div class="lampcone" aria-hidden="true"></div><canvas class="motes" aria-hidden="true"></canvas>
 <div class="lamp" aria-hidden="true"><span class="l-shade"></span><span class="l-bulb"></span><span class="l-chain"></span></div>
 <div class="wrap hero-g"><div class="hero-copy">{kick(f"{NAME} · Orange Park, FL")}
-<h1><span class="sr">Joseph D. Anthony III, attorney in Orange Park, Florida: criminal defense, DUI, family law, personal injury, traffic tickets and wills.</span><span aria-hidden="true" class="h1v"><span class="ln">Sit down.</span><span class="ln">Start from the</span><span class="ln"><em>beginning.</em>{INK_UL}</span></span></h1>
+<h1><span class="sr">Joseph D. Anthony III, attorney in Orange Park, Florida: criminal defense, DUI, family law, personal injury, traffic tickets and wills.</span><span aria-hidden="true" class="h1v"><span class="ln">Sit down.</span><span class="ln">Start from the</span><span class="ln"><em>beginning.{INK_UL}</em></span></span></h1>
 <p class="lede">Criminal defense, DUI, family law, personal injury, traffic tickets and wills, from an Orange Park attorney admitted to The Florida Bar in 1992.</p>
 <div class="ctas">{btn_call('lg')}{btn_note('ghost lg')}</div>{nameplate()}</div>
 <div class="hero-desk"><div class="pad hero-pad"><div class="pad-bind" aria-hidden="true"></div><div class="pad-body"><p class="pad-date hand" aria-hidden="true">Initial consultation</p><p class="pad-sub">What he handles</p><ol class="agenda">{agenda}</ol><p class="pad-foot hand">Suite 3 · 1734 Kingsley Ave</p></div></div>
@@ -21,10 +21,10 @@ def home():
 {card_review(*REVIEWS[0])}</div></section>
 <section class="sec paper visit-sec"><div class="wrap vs-g"><div>{sec_h('Your first visit','On one page','No forms to mail and nothing to download. It starts with a phone call.')}</div><div class="pad visit-pad"><div class="pad-bind" aria-hidden="true"></div><div class="pad-body">{visit_steps()}</div></div></div></section>
 <section class="sec teasers-sec"><div class="wrap">{sec_h('Next on the agenda','Read the rest of the file')}
-<div class="teasers"><a class="tz rv" href="practice-areas.html"><span class="tz-k hand">Re: practice areas</span><h3>Six kinds of cases</h3><p>Criminal, DUI, family, injury, traffic and wills, each in his own words.</p><span class="lnk">Open {I["arrow"]}</span></a>
-<a class="tz rv" href="about.html"><span class="tz-k hand">Re: the attorney</span><h3>About Joe Anthony</h3><p>Florida Bar record, education, and his years at the Public Defender’s Office.</p><span class="lnk">Open {I["arrow"]}</span></a>
+<div class="teasers"><a class="tz rv" href="practice-areas.html"><span class="tz-img tz-pad" aria-hidden="true"><span class="hand">Criminal · DUI · Family</span><span class="hand">Injury · Traffic · Wills</span></span><span class="tz-k hand">Re: practice areas</span><h3>Six kinds of cases</h3><p>Criminal, DUI, family, injury, traffic and wills, each in his own words.</p><span class="lnk">Open {I["arrow"]}</span></a>
+<a class="tz rv" href="about.html"><span class="tz-img tz-plate" aria-hidden="true"><img src="brand/logo-plaque.webp" alt="" width="1200" height="306" loading="lazy"></span><span class="tz-k hand">Re: the attorney</span><h3>About Joe Anthony</h3><p>Florida Bar record, education, and his years at the Public Defender’s Office.</p><span class="lnk">Open {I["arrow"]}</span></a>
 <a class="tz tz-photo rv" href="contact.html"><span class="tz-img">{img('room')}</span><span class="tz-k hand">Re: the office</span><h3>Suite 3, Kingsley Ave</h3><p>Hours, map, and an intake note you can bring to the call.</p><span class="lnk">Open {I["arrow"]}</span></a></div></div></section>
-{cta_band('The lamp’s on until 5.','Weekdays from 8:30 AM. One call to the office is the first step.')}'''
+{cta_band('The lamp’s on weekdays, 8:30 to 5.','One call to the office is the first step.')}'''
     return page('index.html',f'Joseph D. Anthony III, Attorney in Orange Park, FL | Criminal, DUI, Family Law','Orange Park, FL attorney Joseph D. Anthony III (Florida Bar since 1992): criminal defense, DUI, family law, personal injury, traffic tickets, wills. 1734 Kingsley Ave, Suite 3. Call (904) 531-9092.','',t,[schema_firm()]+schema_reviews(),intro=True)
 def practice():
     finder=''.join(f'<a class="fchip" href="#{p["id"]}"><span class="hand">{E(p["chip"])}</span></a>' for p in PRACTICE)
