@@ -47,7 +47,7 @@
 .cert dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(18,61,48,.2)}
 .cert dt{font:700 12px/1.6 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .cert dd{margin:0;font-weight:600}
-.seal{position:absolute;right:20px;top:20px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10.5px/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a1f2b;border:2px dashed rgba(122,31,43,.55);transform:rotate(12deg);opacity:.75}
+.seal{position:absolute;right:22px;bottom:22px;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 10.5px/1.25 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#7a1f2b;border:2px dashed rgba(122,31,43,.55);transform:rotate(12deg);opacity:.75}
 .rec-g{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
 .rec{list-style:none;padding:0;margin:0}
 .rec li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 0;border-bottom:1px solid rgba(18,61,48,.14);font-size:18px;font-weight:600}
@@ -97,7 +97,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;margi
 .office-card .status{color:var(--g1)}
 .hchart{position:relative;display:grid;grid-template-columns:44px 1fr;height:250px;margin:16px 0 10px}
 .hc-axis{position:relative}
-.hc-axis span{position:absolute;right:8px;top:calc(var(--t)*100% + 22px);transform:translateY(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.hc-axis span{position:absolute;right:8px;top:calc(22px + var(--t)*(100% - 22px));transform:translateY(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
 .hc-cols{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .hc-d{display:grid;grid-template-rows:22px 1fr;text-align:center}
 .hc-n{font:700 12px/22px var(--body);color:var(--mut)}

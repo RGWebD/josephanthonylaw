@@ -68,6 +68,7 @@ body.lamp-on .foot{background:#0d241c}
  .nav-cta .btn.call span{display:none}.nav-cta .btn.call{padding:0 13px;--h:44px}
  .sec{padding:76px 0}
  .hero{padding:34px 0 70px}
+ .blotter::after{inset:8px}
  .hero h1{font-size:clamp(40px,12vw,54px)}
  .ctas .btn{flex:1 1 100%;justify-content:center}
  .btn.lg,.btn.xl{--h:54px;font-size:16px;padding:0 20px}
