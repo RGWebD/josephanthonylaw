@@ -73,7 +73,7 @@ if(form){const out=$('.note-out'),lines=$('.note-lines');
  let text='';
  form.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(form);const nm=(f.get('fname')||'').trim();
   if(!nm){form.fname.focus();form.fname.setAttribute('aria-invalid','true');return}
-  const rows=[['From',nm],['Phone',f.get('phone')],['About',f.get('topic')||'Not sure yet'],['Best time',f.get('when')],['Court date',f.get('court')],['Notes',f.get('msg')]].filter(r=>r[1]&&String(r[1]).trim());
+  const rows=[['From',nm],['Phone',f.get('phone')],['About',f.get('topic')||'Not sure yet'],['Good time',f.get('when')],['Court date',f.get('court')],['Notes',f.get('msg')]].filter(r=>r[1]&&String(r[1]).trim());
   lines.innerHTML=rows.map(([k,v])=>`<p><b>${k}:</b> ${esc(String(v).trim())}</p>`).join('');
   text='Note for The Law Office of Joseph D. Anthony III\n'+rows.map(([k,v])=>k+': '+String(v).trim()).join('\n');
   out.hidden=false;out.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})});

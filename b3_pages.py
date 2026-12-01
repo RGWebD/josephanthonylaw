@@ -71,9 +71,9 @@ def contact():
     t=phero('the office',f'Suite 3, 1734 Kingsley Ave','Call the office, or jot down an intake note first so you have it in front of you when you do.','room','Contact')+f'''
 <section class="sec paper ct-sec"><div class="wrap ct-g">
 <div class="ct-form" id="intake"><div class="sh">{kick('Intake note')}<h2 class="rise">Jot it down before you call</h2><p class="lede">This builds a short note on the pad below. Nothing is sent anywhere: copy it, or keep it on screen while you call.</p></div>
-<form class="note-form" novalidate><div class="f2"><label>Your name<input name="fname" autocomplete="name" required></label><label>Best phone<input name="phone" type="tel" autocomplete="tel"></label></div>
+<form class="note-form" novalidate><div class="f2"><label>Your name<input name="fname" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
 <fieldset><legend>What is it about?</legend><div class="tps">{topics}</div></fieldset>
-<div class="f2"><label>Best time to reach you<select name="when"><option>Any time</option><option>Morning</option><option>Midday</option><option>Afternoon</option></select></label><label>Court date, if any<input name="court" type="date"></label></div>
+<div class="f2"><label>Good time to reach you<select name="when"><option>Any time</option><option>Morning</option><option>Midday</option><option>Afternoon</option></select></label><label>Court date, if any<input name="court" type="date"></label></div>
 <label>A few words about what happened <span class="muted">(keep it general)</span><textarea name="msg" rows="4" maxlength="600"></textarea></label>
 <p class="warn">Please don’t include confidential details. Writing this note or calling the office does not create an attorney-client relationship.</p>
 <button class="btn call" type="submit">{I["pen"]}<span>Write my note</span></button></form>
