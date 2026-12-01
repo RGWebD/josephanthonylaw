@@ -404,11 +404,11 @@ body.lamp-on .foot{background:#0d241c}
 .boot{position:fixed;inset:0;z-index:300;background:#050d0a;display:grid;place-items:center;align-content:center;gap:26px;transition:opacity .5s,visibility .5s;cursor:pointer}
 .boot.out{opacity:0;visibility:hidden}
 .boot-lamp{position:relative;width:280px;height:120px}
-.bl-shade{position:absolute;left:0;right:0;top:0;height:70px;border-radius:140px 140px 12px 12px/90px 90px 12px 12px;background:linear-gradient(180deg,#1b5a3d,#0c2f1f);transition:background .2s;box-shadow:inset 0 5px 12px rgba(255,255,255,.08)}
+.bl-shade{position:absolute;z-index:2;left:0;right:0;top:0;height:70px;border-radius:140px 140px 12px 12px/90px 90px 12px 12px;background:linear-gradient(180deg,#1b5a3d,#0c2f1f);transition:background .2s;box-shadow:inset 0 5px 12px rgba(255,255,255,.08)}
 .bl-stem{position:absolute;left:50%;top:70px;width:12px;height:8px;margin-left:-6px;background:var(--brass3)}
 .bl-chain{position:absolute;right:46px;top:70px;width:3px;height:40px;background:repeating-linear-gradient(180deg,var(--brass2) 0 4px,var(--brass3) 4px 6px);animation:pull .5s ease .25s}
 @keyframes pull{50%{transform:translateY(10px)}}
-.bl-glow{position:absolute;left:50%;top:60px;width:520px;height:320px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 0,rgba(255,220,150,.55),transparent 70%);opacity:0;animation:on .4s ease .7s forwards}
+.bl-glow{position:absolute;z-index:1;left:50%;top:20px;width:560px;height:360px;transform:translateX(-50%);background:radial-gradient(48% 46% at 50% 12%,rgba(255,220,150,.5),rgba(255,210,130,.18) 45%,transparent 72%);opacity:0;animation:on .4s ease .7s forwards}
 .boot .bl-shade{animation:shade .4s ease .7s forwards}
 @keyframes shade{to{background:linear-gradient(180deg,#38b27c,#1a7048 45%,#0f4a2f);box-shadow:inset 0 5px 12px rgba(255,255,255,.3),0 0 60px rgba(80,200,140,.25)}}
 @keyframes on{0%{opacity:0}30%{opacity:.9}45%{opacity:.4}100%{opacity:1}}
