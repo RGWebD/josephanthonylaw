@@ -8,7 +8,7 @@
 .cn-tabs button[aria-selected=true] small{color:var(--brass2)}
 .cn-tabs button[aria-selected=true]::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--g1)}
 .cn-pad{transform:rotate(-1deg);perspective:1400px}
-.cn-body{min-height:470px}
+.cn-body{min-height:440px}
 .cn-p{outline:none}
 .cn-p .re{font-size:36px;line-height:32px;margin:0 0 0;padding-top:0}
 .cn-q{margin:0;padding:0}
@@ -21,8 +21,10 @@
 .cn-notes .hand{font-size:27px;line-height:32px}
 .cn-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .cn-act .lnk{margin-left:6px}
-.w,.cn-notes li{clip-path:inset(-20% -5% -30% -5%)}
-.cn-p.write .w,.cn-p.write .cn-notes li{clip-path:inset(-20% 100% -30% -5%);animation:write .6s steps(16) forwards;animation-delay:calc(var(--i)*.16s + .15s)}
+.w{clip-path:inset(-20% -5% -30% -5%)}.cn-notes li{clip-path:inset(-20% -5% -30% -44px)}
+.cn-p.write .w{clip-path:inset(-20% 100% -30% -5%);animation:write .6s steps(16) forwards;animation-delay:calc(var(--i)*.16s + .15s)}
+.cn-p.write .cn-notes li{clip-path:inset(-20% 100% -30% -44px);animation:writeli .6s steps(16) forwards}
+@keyframes writeli{to{clip-path:inset(-20% -5% -30% -44px)}}
 .cn-p.write .cn-notes li{animation-delay:calc((var(--i) + 2)*.16s + .15s)}
 @keyframes write{to{clip-path:inset(-20% -5% -30% -5%)}}
 .cn-sheet{position:absolute;left:0;right:0;top:34px;bottom:0;background:var(--y) repeating-linear-gradient(180deg,transparent 0 31px,rgba(70,120,170,.33) 31px 32px);background-position:0 18px;transform-origin:50% 0;opacity:0;pointer-events:none;border-radius:0 0 5px 5px;backface-visibility:hidden}

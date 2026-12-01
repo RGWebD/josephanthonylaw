@@ -162,7 +162,7 @@ canvas.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .cn-tabs button[aria-selected=true] small{color:var(--brass2)}
 .cn-tabs button[aria-selected=true]::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-8px;border:8px solid transparent;border-left-color:var(--g1)}
 .cn-pad{transform:rotate(-1deg);perspective:1400px}
-.cn-body{min-height:470px}
+.cn-body{min-height:440px}
 .cn-p{outline:none}
 .cn-p .re{font-size:36px;line-height:32px;margin:0 0 0;padding-top:0}
 .cn-q{margin:0;padding:0}
@@ -175,8 +175,10 @@ canvas.motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:non
 .cn-notes .hand{font-size:27px;line-height:32px}
 .cn-act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .cn-act .lnk{margin-left:6px}
-.w,.cn-notes li{clip-path:inset(-20% -5% -30% -5%)}
-.cn-p.write .w,.cn-p.write .cn-notes li{clip-path:inset(-20% 100% -30% -5%);animation:write .6s steps(16) forwards;animation-delay:calc(var(--i)*.16s + .15s)}
+.w{clip-path:inset(-20% -5% -30% -5%)}.cn-notes li{clip-path:inset(-20% -5% -30% -44px)}
+.cn-p.write .w{clip-path:inset(-20% 100% -30% -5%);animation:write .6s steps(16) forwards;animation-delay:calc(var(--i)*.16s + .15s)}
+.cn-p.write .cn-notes li{clip-path:inset(-20% 100% -30% -44px);animation:writeli .6s steps(16) forwards}
+@keyframes writeli{to{clip-path:inset(-20% -5% -30% -44px)}}
 .cn-p.write .cn-notes li{animation-delay:calc((var(--i) + 2)*.16s + .15s)}
 @keyframes write{to{clip-path:inset(-20% -5% -30% -5%)}}
 .cn-sheet{position:absolute;left:0;right:0;top:34px;bottom:0;background:var(--y) repeating-linear-gradient(180deg,transparent 0 31px,rgba(70,120,170,.33) 31px 32px);background-position:0 18px;transform-origin:50% 0;opacity:0;pointer-events:none;border-radius:0 0 5px 5px;backface-visibility:hidden}
@@ -392,7 +394,7 @@ body.lamp-on .foot-lamp{opacity:3}
 body.lamp-on .foot{background:#0d241c}
 .lamp-flash{position:fixed;inset:0;z-index:150;pointer-events:none;background:radial-gradient(70% 60% at 50% 100%,rgba(255,214,130,.38),transparent 70%);animation:lf 1.6s ease forwards}
 @keyframes lf{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-.lamp-badge{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:151;background:var(--y);color:var(--ink);font:700 24px var(--hand);padding:8px 18px;border-radius:4px;box-shadow:0 12px 30px -10px #000;pointer-events:none}
+.lamp-badge{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:151;background:var(--y);color:var(--ink);font:700 24px var(--hand);padding:8px 18px;border-radius:4px;box-shadow:0 12px 30px -10px #000;pointer-events:none;white-space:nowrap}
 /* mobile bar + demo pill */
 .mbar{display:none}
 .demo{position:fixed;left:18px;bottom:18px;z-index:80;display:flex;align-items:center;gap:8px;background:rgba(11,31,25,.92);color:var(--cream);font:600 12.5px var(--body);padding:8px 8px 8px 14px;border-radius:30px;box-shadow:0 10px 30px -10px #000;border:1px solid rgba(233,207,138,.3)}
