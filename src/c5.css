@@ -32,7 +32,7 @@ body.lamp-on .foot{background:#0d241c}
 .bl-stem{position:absolute;left:50%;top:70px;width:12px;height:8px;margin-left:-6px;background:var(--brass3)}
 .bl-chain{position:absolute;right:46px;top:70px;width:3px;height:40px;background:repeating-linear-gradient(180deg,var(--brass2) 0 4px,var(--brass3) 4px 6px);animation:pull .5s ease .25s}
 @keyframes pull{50%{transform:translateY(10px)}}
-.bl-glow{position:absolute;z-index:1;left:50%;top:20px;width:560px;height:360px;transform:translateX(-50%);background:radial-gradient(48% 46% at 50% 12%,rgba(255,220,150,.5),rgba(255,210,130,.18) 45%,transparent 72%);opacity:0;animation:on .4s ease .7s forwards}
+.bl-glow{position:absolute;z-index:1;left:50%;top:20px;width:560px;height:360px;transform:translateX(-50%);background:radial-gradient(48% 46% at 50% 12%,rgba(255,220,150,.5),rgba(255,210,130,.18) 45%,transparent 72%);-webkit-mask:linear-gradient(180deg,transparent,#000 30%);mask:linear-gradient(180deg,transparent,#000 30%);opacity:0;animation:on .4s ease .7s forwards}
 .boot .bl-shade{animation:shade .4s ease .7s forwards}
 @keyframes shade{to{background:linear-gradient(180deg,#38b27c,#1a7048 45%,#0f4a2f);box-shadow:inset 0 5px 12px rgba(255,255,255,.3),0 0 60px rgba(80,200,140,.25)}}
 @keyframes on{0%{opacity:0}30%{opacity:.9}45%{opacity:.4}100%{opacity:1}}
