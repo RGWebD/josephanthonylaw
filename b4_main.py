@@ -82,8 +82,11 @@ def checks():
             t2=t.replace(EMAIL,'')
             for m in hedge.finditer(t): bad.append(f'hedge {f}: {m.group(0)}')
             for m in old.finditer(t2): bad.append(f'old-domain {f}: {t2[max(0,m.start()-40):m.end()+10]}')
+    # every practice area must appear on the demo: listed on the hub and reachable on a page (own page, or a grouped page via 'slug')
+    hub=open(f'{OUT}/practice-areas.html').read()
     for p in PRACTICE:
-        if not os.path.exists(f'{OUT}/practice/{p["slug"]}.html'): bad.append('missing practice page '+p['slug'])
+        if E(p['tab']) not in hub: bad.append('practice area missing from hub: '+p['tab'])
+        if not os.path.exists(f'{OUT}/practice/{p["slug"]}.html'): bad.append('practice area has no page: '+p['tab'])
     if bad: raise SystemExit('BUILD CHECK FAILED\n'+'\n'.join(bad))
-    print('checks ok: no hedges, no old-domain links,',len(PRACTICE),'practice pages')
+    print('checks ok: no hedges, no old-domain links, all',len(PRACTICE),'practice areas on the demo')
 if __name__=='__main__': main()

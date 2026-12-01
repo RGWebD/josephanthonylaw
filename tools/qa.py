@@ -2,7 +2,8 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 BASE=sys.argv[1]; TAG=sys.argv[2] if len(sys.argv)>2 else 'q1'
 OUT='/workspace/lead9/qa/shots'
-PAGES=['index.html','practice-areas.html','about.html','faq.html','contact.html','nope-404-test.html']
+SLUGS=['criminal-defense','dui-defense','family-law','personal-injury','traffic-tickets','wills-estates']
+PAGES=['index.html','practice-areas.html']+[f'practice/{s}.html' for s in SLUGS]+['about.html','faq.html','contact.html','nope-404-test.html']
 JS=r'''() => {
  const o=document.documentElement.scrollWidth-window.innerWidth;
  const imgs=[...document.images].filter(i=>!i.closest('[hidden]'));
@@ -24,7 +25,11 @@ JS=r'''() => {
  const ring=[...document.querySelectorAll('[class*=cursor]')].length;
  const disc=txt.includes('The hiring of a lawyer is an important decision');
  const pill=!!document.querySelector('.demo');
- return {overflow:o,broken,dup,hidden,numBad,nums,chk,ld,ph,bar,ldBar,old,stBad,offBtns,ring,disc,pill,h:document.documentElement.scrollHeight};
+ const hedge=(txt.match(/\b(from his website|his website|his site|his own website|per his|as published|according to|as listed|Florida Bar listing|Google listing|quoted from)\b/gi)||[]);
+ const oldLinks=[...document.querySelectorAll('a[href]')].filter(a=>/attorneyjoeanthony\.com|web\.archive\.org/i.test(a.getAttribute('href'))&&!/^mailto:/.test(a.getAttribute('href'))).length+[...document.querySelectorAll('.src')].length;
+ const deadRel=[...document.querySelectorAll('a[href]')].filter(a=>{const h=a.getAttribute('href');return /^(practice\/|\.\.\/)/.test(h)===false&&location.pathname.includes('/practice/')&&!/^(https?:|#|tel:|mailto:|\/)/.test(h)}).length;
+ const cnLinks=[...document.querySelectorAll('.cn-act a.lnk')].map(a=>a.getAttribute('href'));
+ return {hedge,oldLinks,deadRel,cnLinks,overflow:o,broken,dup,hidden,numBad,nums,chk,ld,ph,bar,ldBar,old,stBad,offBtns,ring,disc,pill,h:document.documentElement.scrollHeight};
 }'''
 async def run():
   async with async_playwright() as p:
@@ -73,6 +78,10 @@ async def run():
     bad=0
     for r in report:
       iss=[]
+      if r['hedge']: iss.append(f"hedge {r['hedge']}")
+      if r['oldLinks']: iss.append(f"old-site links {r['oldLinks']}")
+      if r['deadRel']: iss.append(f"bad rel links {r['deadRel']}")
+      if r['page']=='index.html' and (len(r['cnLinks'])!=6 or not all(h.startswith('practice/') for h in r['cnLinks'])): iss.append(f"consult links {r['cnLinks']}")
       if r['overflow']>0: iss.append(f"overflow {r['overflow']}")
       if r['broken']: iss.append(f"broken {r['broken']}")
       if r['dup']: iss.append(f"dup {r['dup']}")
@@ -96,6 +105,6 @@ async def run():
       if 'menu' in r and r['menu']!='visible': iss.append('menu')
       if 'is404' in r and not r['is404']: iss.append('404 page broken')
       bad+=bool(iss)
-      print(f"{r['page']:20} {r['w']} {r['rm']:13} h={r['h']:6} ld={r['ld']} {'OK' if not iss else iss}")
+      print(f"{r['page']:32} {r['w']} {r['rm']:13} h={r['h']:6} ld={r['ld']} {'OK' if not iss else iss}")
     print('ISSUES' if bad else 'ALL CLEAN')
 asyncio.run(run())
