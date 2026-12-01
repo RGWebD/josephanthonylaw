@@ -60,3 +60,9 @@ His real logo IS a desk nameplate (cream Trajan caps on a black plaque), so the 
 | Buttons | Brass plate buttons with engraved bevel; cards are paper with ruled lines |
 | Type | Fraunces (display), Caveat (ink), Public Sans (body), Cinzel only in the logo |
 | Palette | Banker green #123D30/#0B1F19, lamp glass #1F6B4F, legal yellow #F7E58C/#FDF3C0, margin red #C8463D, ink blue #1E3A8A, brass #C9A24A, cream #F6F0E1 |
+
+## Revision 1 (Nov 30, 2026): client-ready copy + practice pages
+- Removed all on-page source chips, "from his website" hedges, old-site and Wayback links, figcaption credits, the "Verified" seal, "Florida Bar listing"/"Google listing" labels, the old-addresses note; OLDSITE dropped from sameAs/llms. Photo credits moved to one footer line.
+- Practice copy = his own wording, stated plainly. Process/FAQ = general Florida procedure (Rules 3.130, 3.191, 3.220; ss. 316.193, 316.1932, 322.2615, 322.27, 318.14, 61.021, 61.19, 61.30, 627.736, 95.11, 766, 768.28, 732.502, ch. 765).
+- Bio kept: 13 yrs Public Defender (St. Johns/Putnam) incl. 4 yrs death penalty cases; St. Johns County Bar Association President 2010; birthplace/schools. Dropped: "over 40 felony trials" (trial count reads as experience/results puffery, unverifiable); current-tense Clay/Duval Bar, FACDL, Rotary memberships (old site, may be outdated).
+- Six individual practice pages; none grouped (each has enough distinct substance).
