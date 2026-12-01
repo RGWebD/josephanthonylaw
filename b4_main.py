@@ -1,29 +1,31 @@
 def llms():
-    pa='\n'.join(f'- {p["tab"]}: {p["lead"]}' for p in PRACTICE)
+    pa='\n'.join(f'- [{p["tab"]}]({BASE}practice/{p["slug"]}.html): {p["lead"]}' for p in PRACTICE)
     return f'''# {NAME}
 
 > Orange Park, Florida law office of attorney Joseph D. Anthony III (Florida Bar #935440, admitted May 8, 1992; Wake Forest University School of Law). Criminal defense, DUI, family law, personal injury, traffic tickets, and wills and estates.
 
 - Address: {ADDR}
-- Phone: {PHONE} (calls only; the Florida Bar listing says no text messages) · Fax: {FAX}
-- Hours: Monday–Friday 8:30 AM–5:00 PM; closed Saturday and Sunday. Appointments recommended (Google listing).
-- Google rating: 5.0 from 3 reviews (older reviews).
+- Phone: {PHONE} (calls only, no text messages) · Fax: {FAX} · Email: {EMAIL}
+- Hours: Monday–Friday 8:30 AM–5:00 PM; closed Saturday and Sunday. Appointments recommended.
+- Google rating: 5.0 from 3 reviews.
 - Legal entity: {LEGAL} ({SUNBIZ}).
 - Florida Bar profile: {BAR_URL}
-- Courts named on his website: {", ".join(COURTS)}.
-- Older listings show former addresses (820 N. Orange Ave and 817 N. Palmetto Ave, Green Cove Springs; 255 W King St, St. Augustine). These may be out of date; the current office is on Kingsley Ave.
+- Background: 13 years with the Public Defender’s Office in St. Johns and Putnam counties, including four years on death penalty cases; President of the St. Johns County Bar Association in 2010; admitted to the U.S. District Court, Middle District of Florida.
+- Courts: {", ".join(COURTS)}.
 
-## Practice areas (quoted from attorneyjoeanthony.com)
+## Practice areas
 {pa}
 
 ## Pages
 - [Home]({BASE}index.html): overview, practice-area selector, Florida Bar facts, first-visit steps
-- [Practice areas]({BASE}practice-areas.html): each practice area in the firm's own words
-- [About Joe]({BASE}about.html): background, Florida Bar record, memberships listed on his website
+- [Practice areas]({BASE}practice-areas.html): hub linking each practice area page and the courts served
+- [About Joe]({BASE}about.html): background, Florida Bar record, career history
 - [FAQ]({BASE}faq.html): hours, location, appointments, licensing
 - [Contact]({BASE}contact.html): address, map, hours, intake note (sends nothing)
 
-Note: this is a design preview by RGWebD, not the firm's official website ({OLDSITE}). Attorney advertising. {DISCLAIMER}
+Each practice page covers how that kind of matter usually moves in Florida, common situations and general FAQs. General information only, not legal advice.
+
+Attorney advertising. {DISCLAIMER} Design preview by RGWebD.
 '''
 def og():
     from PIL import Image, ImageDraw, ImageFilter
@@ -55,13 +57,33 @@ def main():
     for n in os.listdir(f'{ROOT}/brand'):
         if not n.startswith('_'): shutil.copy(f'{ROOT}/brand/{n}',f'{OUT}/brand/{n}')
     shutil.copy(f'{ROOT}/brand/favicon.ico',f'{OUT}/favicon.ico')
-    shutil.copy(f'{ROOT}/src/site.css',f'{OUT}/site.css'); shutil.copy(f'{ROOT}/src/site.js',f'{OUT}/site.js')
+    open(f'{ROOT}/src/site.css','w').write(''.join(open(f'{ROOT}/src/c{i}.css').read() for i in range(1,7))); shutil.copy(f'{ROOT}/src/site.css',f'{OUT}/site.css'); shutil.copy(f'{ROOT}/src/site.js',f'{OUT}/site.js')
     pages={'index.html':home(),'practice-areas.html':practice(),'about.html':about(),'faq.html':faq(),'contact.html':contact(),'404.html':e404()}
+    os.makedirs(f'{OUT}/practice',exist_ok=True)
+    for i,p in enumerate(PRACTICE):
+        h=practice_page(i,p)
+        h=re.sub(r'(href|src)="(?!https?:|#|tel:|mailto:|/|data:|\.\./)([^"]*)"',lambda m:f'{m.group(1)}="../{m.group(2)}"',h)
+        pages[f'practice/{p["slug"]}.html']=h
     for n,h in pages.items(): open(f'{OUT}/{n}','w').write(h)
     open(f'{OUT}/llms.txt','w').write(llms())
     open(f'{OUT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
-    urls=''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-11-30</lastmod></url>' for u in ['','practice-areas.html','about.html','faq.html','contact.html'])
+    urls=''.join(f'<url><loc>{BASE}{u}</loc><lastmod>2026-11-30</lastmod></url>' for u in ['','practice-areas.html']+[f'practice/{p["slug"]}.html' for p in PRACTICE]+['about.html','faq.html','contact.html'])
     open(f'{OUT}/sitemap.xml','w').write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>')
     open(f'{OUT}/.nojekyll','w').write('')
-    og(); print('built',sorted(pages))
+    og(); checks(); print('built',sorted(pages))
+def checks():
+    hedge=re.compile(r'\b(?:from his website|from his site|per his|his website|his site|his own website|his old site|as published|according to|please confirm|as listed|Florida Bar listing|Google listing|Bar listing|quoted from|Wayback)\b|class="src"',re.I)
+    old=re.compile(r'attorneyjoeanthony\.com/?(?!@)|web\.archive\.org',re.I)
+    bad=[]
+    for dp,_,fs in os.walk(OUT):
+        for f in fs:
+            if not f.endswith(('.html','.txt','.xml')): continue
+            t=open(os.path.join(dp,f)).read()
+            t2=t.replace(EMAIL,'')
+            for m in hedge.finditer(t): bad.append(f'hedge {f}: {m.group(0)}')
+            for m in old.finditer(t2): bad.append(f'old-domain {f}: {t2[max(0,m.start()-40):m.end()+10]}')
+    for p in PRACTICE:
+        if not os.path.exists(f'{OUT}/practice/{p["slug"]}.html'): bad.append('missing practice page '+p['slug'])
+    if bad: raise SystemExit('BUILD CHECK FAILED\n'+'\n'.join(bad))
+    print('checks ok: no hedges, no old-domain links,',len(PRACTICE),'practice pages')
 if __name__=='__main__': main()

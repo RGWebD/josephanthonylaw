@@ -9,12 +9,12 @@ async def run():
       for pg in PAGES:
         page=await ctx.new_page();errs=[];page.on('pageerror',lambda e:errs.append(str(e)));page.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
         await page.goto(BASE+pg,wait_until='domcontentloaded',timeout=60000);await page.wait_for_timeout(1200)
-        await page.screenshot(path=f'/workspace/lead9/qa/shots/{TAG}_{pg[:-5] or "index"}_{w}_top.png')
+        await page.screenshot(path=f'/workspace/lead9/qa/shots/{TAG}_{pg[:-5].replace("/","-") or "index"}_{w}_top.png')
         y=0
         while y<await page.evaluate('document.body.scrollHeight'):
           await page.evaluate(f'scrollTo(0,{y})');await page.wait_for_timeout(90);y+=600
         await page.wait_for_timeout(2200);await page.evaluate('scrollTo(0,0)');await page.wait_for_timeout(400)
-        if FULL: await page.screenshot(path=f'/workspace/lead9/qa/shots/{TAG}_{pg[:-5]}_{w}.png',full_page=True)
+        if FULL: await page.screenshot(path=f'/workspace/lead9/qa/shots/{TAG}_{pg[:-5].replace("/","-")}_{w}.png',full_page=True)
         ov=await page.evaluate('document.documentElement.scrollWidth-innerWidth')
         print(pg,w,'overflow',ov,'h',await page.evaluate('document.body.scrollHeight'),'errs',errs[:3]);await page.close()
       await ctx.close()

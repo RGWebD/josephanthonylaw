@@ -3,27 +3,29 @@
 > Orange Park, Florida law office of attorney Joseph D. Anthony III (Florida Bar #935440, admitted May 8, 1992; Wake Forest University School of Law). Criminal defense, DUI, family law, personal injury, traffic tickets, and wills and estates.
 
 - Address: 1734 Kingsley Ave, Suite 3, Orange Park, FL 32073
-- Phone: (904) 531-9092 (calls only; the Florida Bar listing says no text messages) · Fax: (904) 531-9369
-- Hours: Monday–Friday 8:30 AM–5:00 PM; closed Saturday and Sunday. Appointments recommended (Google listing).
-- Google rating: 5.0 from 3 reviews (older reviews).
+- Phone: (904) 531-9092 (calls only, no text messages) · Fax: (904) 531-9369 · Email: joe@attorneyjoeanthony.com
+- Hours: Monday–Friday 8:30 AM–5:00 PM; closed Saturday and Sunday. Appointments recommended.
+- Google rating: 5.0 from 3 reviews.
 - Legal entity: Law Offices of Joseph D. Anthony, III, P.A. (Florida corporate record: P05000165695, filed Dec 21, 2005 (active)).
 - Florida Bar profile: https://www.floridabar.org/directories/find-mbr/profile/?num=935440
-- Courts named on his website: Green Cove Springs, Jacksonville, Clay County, Duval County, St. Johns County, Flagler County, Nassau County, Putnam County.
-- Older listings show former addresses (820 N. Orange Ave and 817 N. Palmetto Ave, Green Cove Springs; 255 W King St, St. Augustine). These may be out of date; the current office is on Kingsley Ave.
+- Background: 13 years with the Public Defender’s Office in St. Johns and Putnam counties, including four years on death penalty cases; President of the St. Johns County Bar Association in 2010; admitted to the U.S. District Court, Middle District of Florida.
+- Courts: Green Cove Springs, Jacksonville, Clay County, Duval County, St. Johns County, Flagler County, Nassau County, Putnam County.
 
-## Practice areas (quoted from attorneyjoeanthony.com)
-- Criminal defense: Facing criminal prosecution can be scary, overwhelming, time-consuming and expensive. And every action you take can be crucial to your case and your defense.
-- DUI: Charges of driving while intoxicated or driving under the influence can have a serious impact on your life, affecting your job, your family and your future.
-- Family law: Finding yourself in a family law dispute can leave you drained, emotionally and financially. But it doesn’t have to.
-- Personal injury: If you’re the victim of personal injury because of an accident or medical malpractice, your every move can impact your case.
-- Traffic tickets: So many of us choose to take the easy way out and simply pay our traffic tickets, without considering the long-term consequences.
-- Wills & estates: Creating a will and planning for your estate are two of the most important proactive legal steps you can take in your lifetime.
+## Practice areas
+- [Criminal defense](https://rgwebd.github.io/josephanthonylaw/practice/criminal-defense.html): Facing criminal prosecution can be scary, overwhelming, time-consuming and expensive. And every action you take can be crucial to your case and your defense.
+- [DUI](https://rgwebd.github.io/josephanthonylaw/practice/dui-defense.html): Charges of driving while intoxicated or driving under the influence can have a serious impact on your life, affecting your job, your family and your future.
+- [Family law](https://rgwebd.github.io/josephanthonylaw/practice/family-law.html): Finding yourself in a family law dispute can leave you drained, emotionally and financially. But it doesn’t have to.
+- [Personal injury](https://rgwebd.github.io/josephanthonylaw/practice/personal-injury.html): If you’re the victim of personal injury because of an accident or medical malpractice, your every move can impact your case.
+- [Traffic tickets](https://rgwebd.github.io/josephanthonylaw/practice/traffic-tickets.html): So many of us choose to take the easy way out and simply pay our traffic tickets, without considering the long-term consequences.
+- [Wills & estates](https://rgwebd.github.io/josephanthonylaw/practice/wills-estates.html): Creating a will and planning for your estate are two of the most important proactive legal steps you can take in your lifetime.
 
 ## Pages
 - [Home](https://rgwebd.github.io/josephanthonylaw/index.html): overview, practice-area selector, Florida Bar facts, first-visit steps
-- [Practice areas](https://rgwebd.github.io/josephanthonylaw/practice-areas.html): each practice area in the firm's own words
-- [About Joe](https://rgwebd.github.io/josephanthonylaw/about.html): background, Florida Bar record, memberships listed on his website
+- [Practice areas](https://rgwebd.github.io/josephanthonylaw/practice-areas.html): hub linking each practice area page and the courts served
+- [About Joe](https://rgwebd.github.io/josephanthonylaw/about.html): background, Florida Bar record, career history
 - [FAQ](https://rgwebd.github.io/josephanthonylaw/faq.html): hours, location, appointments, licensing
 - [Contact](https://rgwebd.github.io/josephanthonylaw/contact.html): address, map, hours, intake note (sends nothing)
 
-Note: this is a design preview by RGWebD, not the firm's official website (https://attorneyjoeanthony.com/). Attorney advertising. The hiring of a lawyer is an important decision that should not be based solely upon advertisements.
+Each practice page covers how that kind of matter usually moves in Florida, common situations and general FAQs. General information only, not legal advice.
+
+Attorney advertising. The hiring of a lawyer is an important decision that should not be based solely upon advertisements. Design preview by RGWebD.
